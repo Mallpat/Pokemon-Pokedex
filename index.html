@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pokédex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="device">
+
+    <!-- Top indicator lights -->
+    <div class="lights">
+      <div class="light light--big" id="mainLight"></div>
+      <div class="light light--small light--blue"></div>
+      <div class="light light--small light--yellow"></div>
+      <div class="light light--small light--green"></div>
+      <button type="button" class="fav-toggle" id="favToggle" title="Favorites (F)">★ <span id="favCount">0</span></button>
+    </div>
+
+    <!-- Screen -->
+    <section class="screen-frame">
+      <div class="screen" id="screen">
+
+        <div class="screen__header">
+          <span class="screen__id" id="pokeId">#000</span>
+          <span class="screen__status" id="pokeStatus">READY</span>
+        </div>
+
+        <div class="screen__body" id="screenBody">
+          <div class="idle" id="idleMsg">
+            <p>SEARCH A POKÉMON<br/>TO BEGIN SCAN</p>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <button type="button" class="fav-btn" id="favBtn" aria-pressed="false" title="Toggle favorite (F)">☆</button>
+            <img id="sprite" class="sprite" alt="" />
+            <h1 class="poke-name" id="pokeName">—</h1>
+            <div class="type-row" id="typeRow"></div>
+
+            <div class="info-grid">
+              <div class="info-cell"><span class="info-label">Height</span><span class="info-value" id="pokeHeight">—</span></div>
+              <div class="info-cell"><span class="info-label">Weight</span><span class="info-value" id="pokeWeight">—</span></div>
+            </div>
+
+            <div class="section">
+              <span class="info-label">Abilities</span>
+              <div id="pokeAbilities" class="ability-row"></div>
+            </div>
+
+            <div class="stats" id="pokeStats"></div>
+
+            <div class="section">
+              <span class="info-label">Weak Against</span>
+              <div id="weaknessRow" class="chip-row"></div>
+            </div>
+
+            <div class="section">
+              <span class="info-label">Evolution Line</span>
+              <div id="evolutionRow" class="chip-row evo-row"></div>
+            </div>
+          </div>
+
+          <div class="error" id="errorMsg" hidden>
+            <p id="errorText">NO DATA FOUND.<br/>CHECK SPELLING<br/>AND TRY AGAIN.</p>
+          </div>
+        </div>
+
+        <div class="scanline"></div>
+      </div>
+    </section>
+
+    <!-- Favorites side panel -->
+    <section class="fav-panel" id="favPanel" hidden>
+      <h2>Favorites</h2>
+      <ul id="favList" class="pick-list"></ul>
+      <h2>Recent Scans</h2>
+      <ul id="recentList" class="pick-list"></ul>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <form class="search-row" id="searchForm" autocomplete="off">
+        <div class="search-input-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Name or # (press / to focus)"
+            autocomplete="off"
+            aria-label="Search Pokémon by name or number"
+          />
+          <ul class="suggestions" id="suggestions" hidden></ul>
+        </div>
+        <button type="submit" class="btn btn--primary">Scan</button>
+      </form>
+
+      <div class="nav-row">
+        <button type="button" class="btn" id="prevBtn" title="Previous (←)">◀ Prev</button>
+        <button type="button" class="btn" id="randomBtn" title="Random (R)">Random</button>
+        <button type="button" class="btn" id="nextBtn" title="Next (→)">Next ▶</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
